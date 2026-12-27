@@ -35,6 +35,14 @@
   --green-fg:#0f5c47;
   --blue-bg:#e8eef9;
   --blue-fg:#2a4a8f;
+  --flight:#1f5fc4; --flight-bg:#e6eefb; --flight-fg:#184a99;
+  --lodging:#7443c4; --lodging-bg:#f0e9fb; --lodging-fg:#5a319c;
+  --dining:#c4461a; --dining-bg:#fdebe3; --dining-fg:#96330f;
+  --todo:#2f7d3a; --todo-bg:#e6f3e7; --todo-fg:#22602b;
+  --relax:#0b7c8c; --relax-bg:#def2f4; --relax-fg:#075e6b;
+  --drive:#5c6c75; --drive-bg:#e8edef; --drive-fg:#45535b;
+  --love:#c02f6d; --love-bg:#fce7f0; --love-fg:#942152;
+  --on:#ffffff;
   --shadow: 0 1px 2px rgba(16,26,29,.05), 0 6px 20px -8px rgba(16,26,29,.18);
   color-scheme: light;
 }
@@ -56,6 +64,14 @@
     --green-fg:#5fe0b6;
     --blue-bg:#15233c;
     --blue-fg:#9db6ea;
+    --flight:#6ea2ff; --flight-bg:#14233f; --flight-fg:#a9c7ff;
+    --lodging:#b48cff; --lodging-bg:#251a3d; --lodging-fg:#d0b8ff;
+    --dining:#ff9166; --dining-bg:#38190f; --dining-fg:#ffb99c;
+    --todo:#74cc80; --todo-bg:#132c18; --todo-fg:#a3e0ab;
+    --relax:#4cc6d6; --relax-bg:#0c2b30; --relax-fg:#90dfe9;
+    --drive:#93a6b0; --drive-bg:#1a262b; --drive-fg:#b9c8cf;
+    --love:#ff86b5; --love-bg:#3a1425; --love-fg:#ffb3d0;
+    --on:#0a1214;
     --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px -10px rgba(0,0,0,.6);
     color-scheme: dark;
   }
@@ -77,6 +93,14 @@
   --green-fg:#5fe0b6;
   --blue-bg:#15233c;
   --blue-fg:#9db6ea;
+  --flight:#6ea2ff; --flight-bg:#14233f; --flight-fg:#a9c7ff;
+  --lodging:#b48cff; --lodging-bg:#251a3d; --lodging-fg:#d0b8ff;
+  --dining:#ff9166; --dining-bg:#38190f; --dining-fg:#ffb99c;
+  --todo:#74cc80; --todo-bg:#132c18; --todo-fg:#a3e0ab;
+  --relax:#4cc6d6; --relax-bg:#0c2b30; --relax-fg:#90dfe9;
+  --drive:#93a6b0; --drive-bg:#1a262b; --drive-fg:#b9c8cf;
+  --love:#ff86b5; --love-bg:#3a1425; --love-fg:#ffb3d0;
+  --on:#0a1214;
   --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px -10px rgba(0,0,0,.6);
   color-scheme: dark;
 }
@@ -107,7 +131,9 @@ header.top{
   background:var(--surface);
   border-bottom:1px solid var(--line);
   padding-block:14px 0;
+  margin-inline:calc(50% - 50vw); padding-inline:max(16px, calc(50vw - 380px));
 }
+body{ overflow-x:clip; }
 .topinner{ max-width:760px; margin:0 auto; }
 .brand{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; }
 .brand h1{ font-size:1.5rem; font-weight:600; margin:0; letter-spacing:-.01em; }
@@ -169,82 +195,82 @@ main{ padding:18px 0 calc(82px + env(safe-area-inset-bottom,0px)); }
 
 .daytitle{ margin-bottom:4px; }
 .daytitle .eyebrow{ color:var(--accent); font-size:.72rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
-.daytitle .sunline{ display:flex; flex-wrap:wrap; gap:4px 18px; background:var(--amber-bg); color:var(--amber-fg); border-radius:10px; padding:10px 14px; margin:8px 0 12px; font-size:.95rem; font-weight:600; }
+.hero{ background:linear-gradient(135deg,#0d2136 0%,#123a4c 55%,#145a55 100%); color:#fff; border-radius:16px; padding:16px; margin-bottom:14px; }
+.hero .eyebrow{ color:#8ff0d0; font-size:.8rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+.hero h2{ font-size:1.4rem; font-weight:500; margin:4px 0 12px; line-height:1.25; }
+.hero .sunline{ display:flex; flex-wrap:wrap; gap:8px; }
+.hero .sunline span{ flex:1 1 auto; background:rgba(255,255,255,.14); color:#ffe2a6; border-radius:10px; padding:8px 12px; font-size:.9rem; font-weight:600; }
 .daytitle h2{ font-size:1.35rem; font-weight:500; font-style:italic; margin:2px 0 14px; }
 
-.stop{ border-bottom:1px solid var(--line); }
-.stop:last-child{ border-bottom:none; }
+/* category colours: --c solid, --cb tint, --cf text */
+.k-flight{ --c:var(--flight); --cb:var(--flight-bg); --cf:var(--flight-fg); }
+.k-lodging{ --c:var(--lodging); --cb:var(--lodging-bg); --cf:var(--lodging-fg); }
+.k-dining{ --c:var(--dining); --cb:var(--dining-bg); --cf:var(--dining-fg); }
+.k-todo{ --c:var(--todo); --cb:var(--todo-bg); --cf:var(--todo-fg); }
+.k-relax{ --c:var(--relax); --cb:var(--relax-bg); --cf:var(--relax-fg); }
+.k-drive{ --c:var(--drive); --cb:var(--drive-bg); --cf:var(--drive-fg); }
+.k-love{ --c:var(--love); --cb:var(--love-bg); --cf:var(--love-fg); }
+.part{ display:flex; align-items:center; gap:10px; margin:20px 0 8px; font-size:.8rem; font-weight:700; color:var(--muted); }
+.part::after{ content:""; flex:1; height:1px; background:var(--line); }
+.kicon{ flex:0 0 36px; width:36px; height:36px; border-radius:10px; background:var(--c); color:var(--on); display:grid; place-items:center; }
+.kicon svg{ width:19px; height:19px; }
+.kname{ color:var(--cf); font-size:.76rem; font-weight:700; }
+.stop{ background:var(--cb); border-radius:14px; margin-bottom:8px; }
 .stop > summary{
   display:flex; gap:12px; align-items:flex-start;
-  padding:14px 0; cursor:pointer; list-style:none;
+  padding:12px; cursor:pointer; list-style:none;
   -webkit-tap-highlight-color:transparent;
 }
 .stop > summary::-webkit-details-marker{ display:none; }
 .stop > summary::marker{ content:""; }
-.stop > summary:hover .title{ color:var(--accent); }
-.stop .time{
-  flex:0 0 64px; padding-top:2px;
-  font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--muted);
-  white-space:nowrap;
-}
 .stop .body{ flex:1; min-width:0; }
-.stop .row1{ display:flex; align-items:flex-start; justify-content:space-between; gap:8px; flex-wrap:wrap; }
-.stop .title{ font-weight:600; font-size:.97rem; }
-.chevron{
-  flex:0 0 auto; width:16px; height:16px; margin-top:3px; color:var(--muted);
-  transition:transform .18s ease;
-}
+.stop .meta1{ display:flex; align-items:center; gap:4px 8px; flex-wrap:wrap; }
+.stop .time{ font-size:.84rem; font-weight:700; color:var(--fg); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.stop .title{ font-weight:600; font-size:1rem; line-height:1.3; margin-top:3px; }
+.chevron{ flex:0 0 auto; width:16px; height:16px; margin-top:3px; color:var(--muted); transition:transform .18s ease; }
 .stop[open] > summary .chevron{ transform:rotate(180deg); }
-.stop .details-content{
-  padding:0 0 16px 76px; margin-top:-4px;
-}
-.stop .details-content .hint{
-  font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em;
-  font-weight:600; margin-bottom:6px;
-}
-.stop .details-content .empty{ font-size:.82rem; color:var(--muted); font-style:italic; }
+.stop .details-content{ padding:0 12px 14px 60px; margin-top:-2px; }
 .badge{
   display:inline-flex; align-items:center; gap:5px;
   font-size:.68rem; font-weight:600; letter-spacing:.02em;
   padding:2px 8px 2px 6px; border-radius:99px; white-space:nowrap;
 }
 .badge .dot{ width:6px; height:6px; border-radius:50%; background:currentColor; }
-.badge.status-booked{ background:var(--green-bg); color:var(--green-fg); }
-.badge.status-paid{ background:var(--blue-bg); color:var(--blue-fg); }
+.lcard .badge.status-booked, .lcard .badge.status-paid{ background:var(--surface-2); }
+.badge.status-booked, .badge.status-paid{ background:var(--surface); color:var(--fg); padding-left:8px; }
 .badge.status-todo{ background:var(--amber-bg); color:var(--amber-fg); }
-.badge.type{ background:var(--surface-2); color:var(--muted); font-weight:500; }
 
-.stop .notes{ color:var(--muted); font-size:.87rem; line-height:1.5; margin-top:4px; }
-.stop .conf{ margin-top:6px; font-size:.76rem; color:var(--muted); }
+.stop .notes{ color:var(--fg); opacity:.82; font-size:.87rem; line-height:1.45; margin-top:4px; }
+.stop:not([open]):not(.k-love) .notes{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+.stop .conf{ font-size:.82rem; color:var(--fg); overflow-wrap:anywhere; }
 .stop .conf b{ color:var(--fg); font-weight:600; }
 .linkrow{ display:flex; gap:14px; margin-top:7px; flex-wrap:wrap; }
 .linkrow a{
-  font-size:.76rem; font-weight:600; color:var(--accent); text-decoration:none;
+  font-size:.84rem; font-weight:600; color:var(--cf,var(--accent)); text-decoration:none; padding:4px 0;
   display:inline-flex; align-items:center; gap:4px;
 }
 .linkrow a:hover{ text-decoration:underline; }
 .linkrow svg{ width:12px; height:12px; flex:none; }
 
 .ledger{ display:flex; flex-direction:column; gap:10px; }
-.lcard{
-  background:var(--surface); border:1px solid var(--line); border-radius:12px;
-  box-shadow:var(--shadow); overflow:hidden;
-}
+.lcard{ background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.lcard .cat{ color:var(--muted); font-size:.76rem; font-weight:600; margin-bottom:2px; }
 .lcard > summary{
   display:flex; justify-content:space-between; gap:10px; align-items:flex-start;
-  padding:12px 14px; cursor:pointer; list-style:none; -webkit-tap-highlight-color:transparent;
+  padding:12px; cursor:pointer; list-style:none; -webkit-tap-highlight-color:transparent;
 }
 .lcard > summary::-webkit-details-marker{ display:none; }
 .lcard > summary::marker{ content:""; }
 .lcard .chevron{ margin-top:2px; }
 .lcard[open] > summary .chevron{ transform:rotate(180deg); }
-.lcard .name{ font-weight:600; font-size:.92rem; }
-.lcard .cat{ color:var(--muted); font-size:.72rem; text-transform:uppercase; letter-spacing:.04em; }
-.lcard .cost{ font-family:'JetBrains Mono',monospace; font-weight:600; font-size:.92rem; white-space:nowrap; }
-.lcard .meta{ color:var(--muted); font-size:.8rem; margin-top:5px; }
-.lcard .conf{ margin-top:5px; font-size:.78rem; }
+.lcard .name{ font-weight:600; font-size:.96rem; line-height:1.3; margin-top:3px; }
+.lcard .info{ flex:1; min-width:0; }
+.lcard .when{ font-size:.84rem; font-weight:700; }
+.lcard .meta1{ display:flex; align-items:center; gap:4px 8px; flex-wrap:wrap; }
+.lcard .meta{ color:var(--fg); opacity:.82; font-size:.84rem; line-height:1.45; margin-top:5px; }
+.lcard .conf{ font-size:.82rem; overflow-wrap:anywhere; }
 .lcard .conf b{ font-family:'JetBrains Mono',monospace; }
-.lcard .details-content{ padding:0 14px 14px; border-top:1px solid var(--line); margin-top:-1px; padding-top:10px; }
+.lcard .details-content{ padding:0 12px 14px; }
 .lcard .hint{
   font-size:.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em;
   font-weight:600; margin-bottom:6px;
@@ -255,13 +281,6 @@ main{ padding:18px 0 calc(82px + env(safe-area-inset-bottom,0px)); }
   background:#fff; padding:6px; display:block;
 }
 .qrhint{ font-size:.72rem; color:var(--muted); margin-top:5px; }
-.totals{
-  display:flex; justify-content:space-between; align-items:baseline;
-  padding:14px 2px 4px; margin-top:4px; border-top:2px solid var(--line);
-}
-.totals .label{ font-size:.85rem; color:var(--muted); }
-.totals .amt{ font-family:'JetBrains Mono',monospace; font-size:1.3rem; font-weight:700; }
-
 .fx{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; }
 .fx label{ display:block; font-size:.8rem; font-weight:600; color:var(--muted); margin-bottom:6px; }
 .fxrow{ display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:10px; padding:0 14px; background:var(--bg); }
@@ -316,8 +335,6 @@ footer{ text-align:center; color:var(--muted); font-size:.74rem; padding:10px 0 
 
 @media (max-width:480px){
   .brand h1{ font-size:1.25rem; }
-  .stop .time{ flex-basis:54px; font-size:.72rem; }
-  .stop .details-content{ padding-left:66px; }
 }
 </style>
 </head>
@@ -396,7 +413,7 @@ const DAYS = [
    { time:"3:30 PM", title:"Perlan Museum", type:"Museum",
      notes:"Immersive exhibits on glaciers, volcanoes & Northern Lights. Great trip orientation. Open 9am–9pm.",
      site:{label:"perlan.is", url:"https://perlan.is"}, map:"Perlan Museum Reykjavik" },
-   { time:"5:15 PM", title:"Back to Alda Hotel", type:"Logistics",
+   { time:"5:15 PM", title:"Back to Alda Hotel", type:"Lodging",
      notes:"Check in if you haven't yet, drop the luggage and get ready. Leave for ÓX at 5:50.",
      map:"Alda Hotel Reykjavik, Laugavegur 66" },
    { time:"6:00 PM", title:"ÓX Restaurant — ring doorbell", type:"Dining", status:"paid",
@@ -407,7 +424,7 @@ const DAYS = [
      notes:"Hús Máls og Menningar, Laugavegur 18, about a 5 min walk from ÓX. The Bookstore Band is on the calendar tonight, 8–11pm, so go straight from dinner to catch the end. Skip it if Jan 3 is confirmed.",
      site:{label:"husmalsogmenningar.is", url:"https://husmalsogmenningar.is/"},
      map:"Hús máls og menningar Laugavegur 18 Reykjavik" },
-   { time:"10:30 PM", title:"Return to Alda Hotel", type:"Logistics",
+   { time:"10:30 PM", title:"Return to Alda Hotel", type:"Lodging",
      notes:"Short walk back along Laugavegur. Later if you stop for the music. Aurora check on the way — Vedur app." },
    { time:"11:00 PM", title:"Walking back under the Reykjavik lights", type:"Just because",
      notes:"Twenty courses tonight, and the best thing on the menu was still watching you light up over dessert. So glad I get to ring in the new year with you in a country this beautiful." },
@@ -415,12 +432,12 @@ const DAYS = [
  { id:"day-3", date:"Thu · Dec 31", sun:"Sunrise 11:21 AM (Reykjavik) · Sunset 3:37 PM (lodge)", theme:"Reykjavik Shopping · Drive to Lodge (NYE!)", stops:[
    { time:"9:00 AM", title:"Breakfast at Alda Hotel", type:"Dining",
      notes:"Daily buffet breakfast included. Fuel up for the day." },
-   { time:"10:00 AM", title:"Checkout — Alda Hotel", type:"Logistics",
+   { time:"10:00 AM", title:"Checkout — Alda Hotel", type:"Lodging",
      notes:"Checkout by 11am. Put the bags in the car, then shop on foot." },
    { time:"10:15 AM", title:"Shopping on Laugavegur", type:"Shopping",
      notes:"Main shopping street, right outside the hotel. Shops may close early for New Year's Eve.",
      map:"Laugavegur Reykjavik" },
-   { time:"12:00 PM", title:"Grocery shopping — Bónus", type:"Logistics",
+   { time:"12:00 PM", title:"Grocery shopping — Bónus", type:"Shopping",
      notes:"Laugavegur 59. Buy NYE dinner, breakfasts and snacks, plus food for Jan 1, when the main supermarkets are closed. Listed as closing at 4pm today.",
      map:"Bonus Laugavegur 59 Reykjavik" },
    { time:"1:00 PM", title:"Drive to Panorama Glass Lodge West", type:"Logistics",
@@ -461,13 +478,13 @@ const DAYS = [
    { time:"2:30 PM", title:"Deildartunguhver Hot Spring", type:"Nature",
      notes:"Europe's most powerful hot spring — water at nearly 100°C. Dramatic steam in cold January air.",
      map:"Deildartunguhver Hot Spring Iceland" },
-   { time:"4:00 PM", title:"Return to lodge", type:"Logistics",
+   { time:"4:00 PM", title:"Return to lodge", type:"Lodging",
      notes:"~1 hr drive back to Heimdall cabin. Last night at Panorama." },
    { time:"Evening", title:"Final night at Panorama Glass Lodge", type:"Experience",
      notes:"Last aurora watch. Hot tub under the stars. Enjoy every moment — checkout tomorrow." },
  ]},
  { id:"day-6", date:"Sun · Jan 3", sun:"Sunrise 11:17 AM · Sunset 3:42 PM (Golden Circle)", theme:"Checkout · Private Golden Circle Tour", stops:[
-   { time:"8:30 AM", title:"Leave lodge — Panorama Glass Lodge West", type:"Logistics",
+   { time:"8:30 AM", title:"Leave lodge — Panorama Glass Lodge West", type:"Lodging",
      notes:"Check out and drive to Reykjavik (~55 min). It will be dark, so check road.is first." },
    { time:"9:25 AM", title:"Park the car — Stjörnuport garage", type:"Logistics",
      notes:"Stjörnuport garage, Laugavegur 94 — about 200 m east of Alda. Open 7 AM–12 AM daily. 190 ISK first hour, 130 ISK each hour after. Car can stay overnight; hourly charges continue overnight.",
@@ -503,7 +520,7 @@ const DAYS = [
      map:"Hús máls og menningar Laugavegur 18 Reykjavik" },
  ]},
  { id:"day-7", date:"Mon · Jan 4", sun:"Sunrise 11:17 AM · Sunset 3:49 PM (Reykjavik)", theme:"Departure Day", stops:[
-   { time:"9:00 AM", title:"Checkout — Alda Hotel", type:"Logistics",
+   { time:"9:00 AM", title:"Checkout — Alda Hotel", type:"Lodging",
      notes:"Checkout by 11am. Load car for the airport." },
    { time:"10:00 AM", title:"Last morning in Reykjavik", type:"Sightseeing",
      notes:"Quick coffee on Laugavegur. Pick up any last souvenirs. Vínbúðin (liquor store) for Icelandic spirits to take home.",
@@ -513,7 +530,7 @@ const DAYS = [
    { time:"12:30 PM", title:"Return Ford Kuga — Saga Car Rental", type:"Logistics",
      notes:"Return at KEF. Allow 30 min for car drop-off + shuttle to terminal.",
      map:"Saga Car Rental Keflavik Airport" },
-   { time:"1:30 PM", title:"Check in + Security at KEF", type:"Logistics",
+   { time:"1:30 PM", title:"Check in + Security at KEF", type:"Flight",
      notes:"Icelandair recommends arriving 2.5 hrs before departure. Saga Lounge access if flying Premium." },
    { time:"4:30 PM", title:"KEF → ORD — Icelandair FI853", type:"Flight", status:"booked",
      notes:"Departs 4:30pm, arrives 5:20pm (Terminal 5). Saga Premium, meal included. Seats: Anthony 4C, Camille 4A.",
@@ -537,8 +554,8 @@ const BOOKINGS = [
  { cat:"Lodging", name:"Alda Hotel — King Deluxe w/ Balcony", dates:"Dec 30", status:"booked", conf:"30718SG104695", note:"Refundable daily rate · pay on arrival · Parking: Stjörnuport garage, Laugavegur 94 (200 m east) · open 7 AM–12 AM · 190 ISK first hour, 130 ISK/hr after, incl. overnight" },
  { cat:"Lodging", name:"Panorama Glass Lodge — Heimdall Cabin", dates:"Dec 31 – Jan 3", status:"paid", conf:"Booking #63919", note:"3 nights · 2 adults · paid in full" },
  { cat:"Lodging", name:"Alda Hotel — King Deluxe w/ Balcony", dates:"Jan 3", status:"booked", conf:"30718SG104696", note:"Refundable daily rate · pay on arrival · Parking: Stjörnuport garage, Laugavegur 94 (200 m east) · open 7 AM–12 AM · 190 ISK first hour, 130 ISK/hr after, incl. overnight" },
- { cat:"Experience", name:"Blue Lagoon — Premium Admission (2 people)", dates:"Dec 30, 8:00 AM", status:"booked", conf:"WBL06064828", note:"Premium admission · 2 guests · under Camille · free cancellation up to 24 hrs before · manage at my.bluelagoon.com" },
- { cat:"Experience", name:"ÓX Restaurant — Tasting Menu (2 people)", dates:"Dec 30 eve", status:"paid", conf:"Receipt #9552594", note:"Prepaid in full, Oct 1, under Camille" },
+ { cat:"Spa", name:"Blue Lagoon — Premium Admission (2 people)", dates:"Dec 30, 8:00 AM", status:"booked", conf:"WBL06064828", note:"Premium admission · 2 guests · under Camille · free cancellation up to 24 hrs before · manage at my.bluelagoon.com" },
+ { cat:"Dining", name:"ÓX Restaurant — Tasting Menu (2 people)", dates:"Dec 30 eve", status:"paid", conf:"Receipt #9552594", note:"Prepaid in full, Oct 1, under Camille" },
  { cat:"Activity", name:"Langjökull Ice Cave Tour (2 people)", dates:"Jan 2", status:"booked", conf:"ARC-T137654036", note:"Invoice C-561245575 · paid in full · intotheglacier.is", qr:QR_GLACIER },
  { cat:"Tour", name:"Private Golden Circle Tour — Bjarni", dates:"Jan 3", status:"booked", conf:"1765053271 / 1382395547", note:"Auto-charges card ending 3480 on Jan 1, 2027 · viator.com" },
  { cat:"Dining", name:"Matarkjallarinn (Food Cellar) — Farewell Dinner (2)", dates:"Jan 3, 7:30 PM", status:"booked", conf:"#9800030", note:"Aðalstræti 2 · 7:30–9:30 PM · under Camille · show email at reception · cancel via Dineout link" },
@@ -615,9 +632,34 @@ const bedSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 const lockSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const suitcaseSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg>';
 
+/* ---------------- categories ---------------- */
+const CATS = {
+  flight:  { label:"Flights",        icon: planeSvg },
+  lodging: { label:"Lodging",        icon: bedSvg },
+  dining:  { label:"Dining",         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7a2 2 0 0 0 2 2v9M5 3v5a3 3 0 0 0 4 2.8M11 3v5a3 3 0 0 1-2 2.8M17 21v-7h-2V7c0-2.5 1-4 2-4z"/></svg>' },
+  todo:    { label:"Things to do",   icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l6-11 4 7 2-3 6 7z"/><circle cx="17" cy="6" r="2"/></svg>' },
+  relax:   { label:"Relax & fun",    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c2 0 2-1.5 4.500-1.500S10 15 12 15s2-1.500 4.500-1.500S19 15 21 15M3 20c2 0 2-1.500 4.500-1.500S10 20 12 20s2-1.500 4.500-1.500S19 20 21 20M8 9c0-2 2-2 2-4M14 9c0-2 2-2 2-4"/></svg>' },
+  drive:   { label:"Getting around", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-4l2-5h12l2 5v4zM4 12h16M6 16v2M18 16v2"/><path d="M7.500 14h.01M16.500 14h.01"/></svg>' },
+  love:    { label:"Just because",   icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/></svg>' }
+};
+const CAT_OF = {
+  "Flight":"flight", "Flights":"flight", "Lodging":"lodging", "Dining":"dining",
+  "Sightseeing":"todo", "Nature":"todo", "Museum":"todo", "Tour":"todo", "Activity":"todo", "Shopping":"todo",
+  "Spa":"relax", "Experience":"relax", "Music":"relax",
+  "Logistics":"drive", "Transport":"drive", "Just because":"love"
+};
+function catOf(name){ return CAT_OF[name] || "todo"; }
+function dayPart(time){
+  const m = /^(\d+):\d+ (AM|PM)$/.exec(time);
+  if(!m) return time==="Morning" ? "Morning" : "Evening";
+  const h = +m[1]%12;
+  if(m[2]==="AM") return +m[1]===12 ? "Evening" : "Morning";
+  return h<5 ? "Afternoon" : "Evening";
+}
+
 function statusBadge(status){
-  if(status==="booked") return '<span class="badge status-booked"><span class="dot"></span>Booked</span>';
-  if(status==="paid") return '<span class="badge status-paid"><span class="dot"></span>Paid in full</span>';
+  if(status==="booked") return '<span class="badge status-booked">&#10003; Booked</span>';
+  if(status==="paid") return '<span class="badge status-paid">&#10003; Paid</span>';
   if(status==="todo") return '<span class="badge status-todo"><span class="dot"></span>To book</span>';
   return "";
 }
@@ -629,22 +671,17 @@ function qrBlock(qr){
 
 function renderStop(s){
   const hasDetails = !!(s.conf || s.map || s.site || s.qr);
-  let out = '<details class="stop">';
-  out += '<summary>';
-  out += '<div class="time">'+esc(s.time)+'</div>';
-  out += '<div class="body">';
-  out += '<div class="row1"><span class="title">'+esc(s.title)+'</span>';
-  out += '<span style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end">';
-  out += '<span class="badge type">'+esc(s.type)+'</span>';
-  out += statusBadge(s.status);
-  out += '</span></div>';
+  const k = catOf(s.type), more = hasDetails || (k!=="love" && (s.notes||"").length>80);
+  let out = '<details class="stop k-'+k+'"><summary>';
+  out += '<div class="kicon">'+CATS[k].icon+'</div><div class="body">';
+  out += '<div class="meta1"><span class="time">'+esc(s.time)+'</span><span class="kname">'+esc(CATS[k].label)+'</span>'+statusBadge(s.status)+'</div>';
+  out += '<div class="title">'+esc(s.title)+'</div>';
   if(s.notes) out += '<div class="notes">'+esc(s.notes)+'</div>';
   out += '</div>';
-  if(hasDetails) out += chevronSvg;
+  if(more) out += chevronSvg;
   out += '</summary>';
   if(hasDetails){
     out += '<div class="details-content">';
-    out += '<div class="hint">Confirmation &amp; links</div>';
     if(s.conf) out += '<div class="conf">Confirmation: <b class="mono copyconf" data-conf="'+esc(s.conf)+'" title="Tap to copy" style="cursor:pointer">'+esc(s.conf)+'</b></div>';
     let links = [];
     if(s.map) links.push('<a href="'+mapUrl(s.map)+'" target="_blank" rel="noopener">'+pinSvg+'Map</a>');
@@ -690,72 +727,43 @@ function renderJetlag(){
 
 function renderDay(d){
   let out = '<div class="view" id="view-'+d.id+'">';
-  out += '<div class="daytitle"><span class="eyebrow">'+esc(d.date)+'</span><div class="sunline"><span>&#127749; '+d.sun.split(" · ").map(esc).join('</span><span>&#127751; ')+'</span></div><h2>'+esc(d.theme)+'</h2></div>';
+  out += '<div class="hero"><span class="eyebrow">'+esc(d.date)+'</span><h2>'+esc(d.theme)+'</h2><div class="sunline"><span>&#127749; '+d.sun.split(" · ").map(esc).join('</span><span>&#127751; ')+'</span></div></div>';
   (JL_BY_DAY[d.id]||[]).forEach(k=>{ const jd=JETLAG.find(j=>j.key===k); if(jd) out += jlCard(jd,false); });
-  d.stops.forEach(s=> out += renderStop(s));
+  let part = "";
+  d.stops.forEach(s=>{
+    const p = dayPart(s.time);
+    if(p!==part){ out += '<div class="part">'+p+'</div>'; part = p; }
+    out += renderStop(s);
+  });
   out += '</div>';
   return out;
 }
 
+function bookingCard(b){
+  const hasDetails = !!(b.conf || b.note || b.qr);
+  let out = '<details class="lcard"><summary>';
+  out += '<div class="info"><div class="cat">'+esc(b.cat)+'</div><div class="meta1"><span class="when">'+esc(b.dates)+'</span>'+statusBadge(b.status)+'</div><div class="name">'+esc(b.name)+'</div></div>';
+  if(hasDetails) out += chevronSvg;
+  out += '</summary>';
+  if(hasDetails){
+    out += '<div class="details-content">';
+    if(b.conf) out += '<div class="conf">Confirmation: <b class="mono copyconf" data-conf="'+esc(b.conf)+'" style="cursor:pointer" title="Tap to copy">'+esc(b.conf)+'</b></div>';
+    if(b.note) out += '<div class="meta">'+esc(b.note)+'</div>';
+    out += qrBlock(b.qr)+'</div>';
+  }
+  return out+'</details>';
+}
+function bookingList(items){
+  return '<div class="ledger">'+items.map(bookingCard).join("")+'</div>';
+}
 function renderBookings(){
-  let out = '<div class="view" id="view-bookings">';
-  out += '<div class="daytitle"><span class="eyebrow">Every reservation</span><h2>Bookings &amp; confirmations</h2></div>';
-  out += '<div class="ledger">';
-  BOOKINGS.forEach(b=>{
-    const hasDetails = !!(b.conf || b.note || b.qr);
-    out += '<details class="lcard"><summary>';
-    out += '<div><div class="cat">'+esc(b.cat)+'</div><div class="name">'+esc(b.name)+'</div>';
-    out += '<div class="meta">'+esc(b.dates)+' &nbsp;·&nbsp; '+statusBadge(b.status)+'</div></div>';
-    out += '<span style="display:flex;align-items:flex-start;gap:8px">';
-    if(hasDetails) out += chevronSvg;
-    out += '</span>';
-    out += '</summary>';
-    if(hasDetails){
-      out += '<div class="details-content">';
-      out += '<div class="hint">Confirmation &amp; notes</div>';
-      if(b.conf) out += '<div class="conf">Confirmation: <b class="mono copyconf" data-conf="'+esc(b.conf)+'" style="cursor:pointer" title="Tap to copy">'+esc(b.conf)+'</b></div>';
-      if(b.note) out += '<div class="meta" style="margin-top:4px">'+esc(b.note)+'</div>';
-      out += qrBlock(b.qr);
-      out += '</div>';
-    }
-    out += '</details>';
-  });
-  out += '</div>';
-  out += '</div>';
-  return out;
+  return '<div class="view" id="view-bookings"><div class="daytitle"><span class="eyebrow">Every reservation</span><h2>Bookings &amp; confirmations</h2></div>'+bookingList(BOOKINGS)+'</div>';
 }
 
 function renderFiltered(routeId, eyebrow, title, matchFn, emptyMsg){
-  let out = '<div class="view" id="view-'+routeId+'">';
-  out += '<div class="daytitle"><span class="eyebrow">'+esc(eyebrow)+'</span><h2>'+esc(title)+'</h2></div>';
   const items = BOOKINGS.filter(matchFn);
-  if(!items.length){
-    out += '<div class="lcard" style="padding:14px"><div class="meta">'+esc(emptyMsg)+'</div></div>';
-    out += '</div>';
-    return out;
-  }
-  out += '<div class="ledger">';
-  items.forEach(b=>{
-    const hasDetails = !!(b.conf || b.note || b.qr);
-    out += '<details class="lcard"><summary>';
-    out += '<div><div class="cat">'+esc(b.cat)+'</div><div class="name">'+esc(b.name)+'</div>';
-    out += '<div class="meta">'+esc(b.dates)+' &nbsp;·&nbsp; '+statusBadge(b.status)+'</div></div>';
-    out += '<span style="display:flex;align-items:flex-start;gap:8px">';
-    if(hasDetails) out += chevronSvg;
-    out += '</span>';
-    out += '</summary>';
-    if(hasDetails){
-      out += '<div class="details-content">';
-      out += '<div class="hint">Confirmation &amp; notes</div>';
-      if(b.conf) out += '<div class="conf">Confirmation: <b class="mono copyconf" data-conf="'+esc(b.conf)+'" style="cursor:pointer" title="Tap to copy">'+esc(b.conf)+'</b></div>';
-      if(b.note) out += '<div class="meta" style="margin-top:4px">'+esc(b.note)+'</div>';
-      out += qrBlock(b.qr);
-      out += '</div>';
-    }
-    out += '</details>';
-  });
-  out += '</div></div>';
-  return out;
+  return '<div class="view" id="view-'+routeId+'"><div class="daytitle"><span class="eyebrow">'+esc(eyebrow)+'</span><h2>'+esc(title)+'</h2></div>'+
+    (items.length ? bookingList(items) : '<div class="lcard" style="padding:14px"><div class="meta">'+esc(emptyMsg)+'</div></div>')+'</div>';
 }
 
 function renderMoney(){
