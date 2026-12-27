@@ -106,18 +106,13 @@
 }
 *{box-sizing:border-box}
 html,body{ margin:0; }
-html{ padding-top:env(safe-area-inset-top,0px); } /* keeps the sticky header from covering the page under the iPhone status bar */
+html{ padding:0 !important; } /* the header and bottom bar handle the notch themselves */
 body{
   background:var(--bg);
   color:var(--fg);
   font-family:'Inter',system-ui,sans-serif;
   padding-left:max(16px, env(safe-area-inset-left,0px));
   padding-right:max(16px, env(safe-area-inset-right,0px));
-}
-body::before{
-  content:"";
-  position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px);
-  z-index:20; background:var(--surface);
 }
 h1,h2,h3,.display{ font-family:'Fraunces',Georgia,serif; text-wrap:balance; }
 .mono{ font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums; }
@@ -128,10 +123,10 @@ img{ max-width:100%; }
 .wrap{ max-width:760px; margin:0 auto; }
 
 header.top{
-  position:sticky; top:env(safe-area-inset-top,0px); z-index:15;
+  position:sticky; top:0; z-index:15;
   background:var(--surface);
   border-bottom:1px solid var(--line);
-  padding-block:14px 0;
+  padding-block:calc(14px + env(safe-area-inset-top,0px)) 0;
   margin-inline:calc(50% - 50vw); padding-inline:max(16px, calc(50vw - 380px));
 }
 body{ overflow-x:clip; }
@@ -182,7 +177,7 @@ nav.bottomnav .inner{
   padding:0 max(4px, env(safe-area-inset-left,0px)) 0 max(4px, env(safe-area-inset-right,0px));
 }
 nav.bottomnav a{
-  flex:1; display:flex; flex-direction:column; align-items:center; gap:3px;
+  flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:3px;
   padding:9px 2px 8px; text-decoration:none; color:var(--muted);
   font-size:.64rem; font-weight:600; letter-spacing:.01em;
   -webkit-tap-highlight-color:transparent; transition:color .12s ease;
@@ -297,6 +292,43 @@ main{ padding:18px 0 calc(82px + env(safe-area-inset-bottom,0px)); }
 .fxtable td{ padding:10px 2px; border-bottom:1px solid var(--line); font-size:.95rem; }
 .fxtable td:last-child{ text-align:right; font-weight:600; }
 
+/* next up */
+.now{ display:none; width:100%; text-align:left; border:0; cursor:pointer; font:inherit; color:var(--accent-fg); background:var(--accent); border-radius:14px; padding:12px 14px; margin:0 0 12px; }
+.now.on{ display:block; }
+.now b{ display:block; font-size:1.15rem; font-weight:700; font-variant-numeric:tabular-nums; }
+.now span{ display:block; font-size:.86rem; font-weight:500; margin-top:2px; }
+/* sealed notes */
+.note{ padding:12px; display:flex; gap:12px; align-items:flex-start; }
+button.note{ width:100%; border:1.5px dashed var(--love); font:inherit; color:var(--fg); text-align:left; cursor:pointer; align-items:center; }
+button.note.ready{ border-style:solid; }
+button.note .sub{ font-size:.87rem; opacity:.82; margin-top:3px; }
+.note.shake{ animation:shake .4s; }
+.note.reveal{ animation:reveal .5s ease-out; }
+@keyframes shake{ 25%{ transform:translateX(-6px); } 50%{ transform:translateX(5px); } 75%{ transform:translateX(-3px); } }
+@keyframes reveal{ from{ opacity:0; transform:scale(.96); } }
+/* extras */
+.extra{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin:0 0 12px; }
+.extra .lab{ font-size:.76rem; font-weight:700; color:var(--accent); }
+.extra .big{ font-size:1.05rem; font-weight:600; margin-top:3px; line-height:1.35; }
+.extra .sub{ color:var(--muted); font-size:.87rem; margin-top:2px; }
+.aurora{ display:flex; align-items:center; justify-content:space-between; gap:10px; background:linear-gradient(120deg,#0d2136,#145a55 70%,#1f8a63); color:#fff; text-decoration:none; border-radius:14px; padding:13px 14px; margin-bottom:8px; font-weight:600; font-size:.95rem; }
+.aurora small{ display:block; font-weight:500; font-size:.82rem; color:#c9f5e4; margin-top:2px; }
+/* fun page */
+.funh{ font-size:1.05rem; font-weight:700; margin:24px 0 4px; }
+.funp{ color:var(--muted); font-size:.87rem; line-height:1.45; margin:0 0 12px; }
+.bingo{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+.bingo button{ aspect-ratio:1; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--fg); font:600 .74rem/1.2 'Inter',system-ui,sans-serif; padding:4px; cursor:pointer; overflow-wrap:break-word; -webkit-tap-highlight-color:transparent; }
+.bingo button[aria-pressed=true]{ background:var(--accent); border-color:var(--accent); color:var(--accent-fg); }
+.bingo button.win{ background:var(--love); border-color:var(--love); color:var(--on); }
+.funmsg{ min-height:1.4em; font-weight:700; margin:10px 0; }
+.btn{ border:1px solid var(--line); background:var(--surface); color:var(--fg); border-radius:10px; padding:11px 14px; font:600 .88rem 'Inter',system-ui,sans-serif; cursor:pointer; }
+.award{ margin-bottom:10px; }
+.award label{ display:block; font-size:.84rem; font-weight:600; margin-bottom:4px; }
+.award input{ width:100%; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--fg); font:400 1rem 'Inter',system-ui,sans-serif; padding:11px 12px; }
+.confetti{ position:fixed; top:-20px; z-index:50; width:9px; height:14px; border-radius:2px; pointer-events:none; animation:fall linear forwards; }
+@keyframes fall{ to{ transform:translateY(110vh) rotate(720deg); } }
+@media (prefers-reduced-motion:reduce){ .confetti{ display:none; } .note.shake,.note.reveal{ animation:none; } }
+
 /* jet lag */
 .jl{ border:1px solid var(--line); background:var(--surface); border-radius:12px; box-shadow:var(--shadow); margin:0 0 14px; overflow:hidden; }
 .jl > summary{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 14px; cursor:pointer; list-style:none; -webkit-tap-highlight-color:transparent; }
@@ -378,7 +410,7 @@ const DAYS = [
      notes:"Departs 6:30pm (Terminal 5), arrives 6:45am Dec 30. Saga Premium, meal included. Seats: Anthony 3C, Camille 3A. 2×32kg checked bags included per passenger.",
      conf:"FCSETK (AA) · B6QHN8 (Icelandair) · Tickets 108-2419084275 / 108-2419084276", site:{label:"icelandair.com", url:"https://www.icelandair.com"},
      map:"Chicago O'Hare International Airport" },
-   { time:"9:45 PM", title:"Somewhere over the North Atlantic", type:"Just because",
+   { time:"9:45 PM", title:"Somewhere over the North Atlantic", type:"Just because", at:"2026-12-30T03:45:00Z", opens:"Opens at 9:45 PM, over the Atlantic",
      notes:"No status, no confirmation number needed for this one — just a reminder that of all the places this life could take me, being next to you is still my favorite. I love you, Camille." },
  ]},
  { id:"day-2", date:"Wed · Dec 30", sun:"Sunrise 11:22 AM · Sunset 3:39 PM (Reykjavik)", theme:"Arrival · Blue Lagoon · Reykjavik", stops:[
@@ -427,7 +459,7 @@ const DAYS = [
      map:"Hús máls og menningar Laugavegur 18 Reykjavik" },
    { time:"10:30 PM", title:"Return to Alda Hotel", type:"Lodging",
      notes:"Short walk back along Laugavegur. Later if you stop for the music. Aurora check on the way — Vedur app." },
-   { time:"11:00 PM", title:"Walking back under the Reykjavik lights", type:"Just because",
+   { time:"11:00 PM", title:"Walking back under the Reykjavik lights", type:"Just because", at:"2026-12-30T23:00:00Z", opens:"Opens at 11:00 PM",
      notes:"Twenty courses tonight, and the best thing on the menu was still watching you light up over dessert. So glad I get to ring in the new year with you in a country this beautiful." },
  ]},
  { id:"day-3", date:"Thu · Dec 31", sun:"Sunrise 11:21 AM (Reykjavik) · Sunset 3:37 PM (lodge)", theme:"Reykjavik Shopping · Drive to Lodge (NYE!)", stops:[
@@ -451,6 +483,8 @@ const DAYS = [
      notes:"Cook in the fully equipped kitchen, or bring something nice. Champagne in the hot tub!" },
    { time:"12:00 AM", title:"New Year's midnight — hot tub + aurora", type:"Experience",
      notes:"Watch fireworks on the horizon + Northern Lights from your glass cabin. Happy New Year!" },
+   { time:"12:00 AM", title:"The first minute of 2027", type:"Just because", at:"2027-01-01T00:00:00Z", opens:"Opens at the stroke of midnight",
+     notes:"Put the phone down and kiss me. Then come back and read the rest: of all the ways to start a year, under a glass roof in Iceland with you beats every one I can think of. Happy New Year, Camille. I love you." },
  ]},
  { id:"day-4", date:"Fri · Jan 1", sun:"Sunrise 11:24 AM · Sunset 3:39 PM (lodge)", theme:"New Year's Day · Relax at Lodge", stops:[
    { time:"Morning", title:"Slow start — coffee under the glass ceiling", type:"Experience",
@@ -463,7 +497,7 @@ const DAYS = [
    { time:"Evening", title:"Aurora watch from hot tub", type:"Experience",
      notes:"New Year's Night — dark skies, private hot tub. Check Vedur app for KP index.",
      site:{label:"vedur.is", url:"https://www.vedur.is"} },
-   { time:"Late", title:"Still my favorite New Year's tradition", type:"Just because",
+   { time:"Late", title:"Still my favorite New Year's tradition", type:"Just because", at:"2027-01-01T22:00:00Z", opens:"Opens at 10:00 PM",
      notes:"Another year, another country, same answer whenever people ask if I'd do it all again — yes, every time, as long as it's with you. Happy New Year, beautiful." },
  ]},
  { id:"day-5", date:"Sat · Jan 2", sun:"Sunrise 11:24 AM · Sunset 3:31 PM (Húsafell)", theme:"Langjökull Ice Cave Tour", stops:[
@@ -541,7 +575,7 @@ const DAYS = [
      notes:"Departs 7:01pm, arrives 9:50pm. Nonstop, 2h 49m, seats: Anthony 3E, Camille 3F. ~1h 40m connection at ORD.",
      conf:"NGJUDC", site:{label:"aa.com", url:"https://www.aa.com"},
      map:"Chicago O'Hare International Airport" },
-   { time:"Landing", title:"Flying home with the best souvenir", type:"Just because",
+   { time:"Landing", title:"Flying home with the best souvenir", type:"Just because", at:"2027-01-05T03:50:00Z", opens:"Opens when you land in Dallas",
      notes:"Glaciers, hot tubs, waterfalls, the whole Ring Road detour we didn't take — none of it would mean much without you next to me for it. Thank you for another trip of a lifetime. I love you, always." },
  ]},
 ];
@@ -562,6 +596,20 @@ const BOOKINGS = [
  { cat:"Dining", name:"Matarkjallarinn (Food Cellar) — Farewell Dinner (2)", dates:"Jan 3, 7:30 PM", status:"booked", conf:"#9800030", note:"Aðalstræti 2 · 7:30–9:30 PM · under Camille · show email at reception · cancel via Dineout link" },
 ];
 
+/* ---------------- fun extras ---------------- */
+const DAILY = {
+  "day-1":{ w:"Góða ferð", say:"GO-tha ferth", m:"Have a good trip", q:"What are you most excited to see, and what are you secretly nervous about?" },
+  "day-2":{ w:"Takk", say:"tahk", m:"Thanks", q:"What surprised you most today?" },
+  "day-3":{ w:"Skál", say:"skowl", m:"Cheers", q:"What was the best moment of 2026?" },
+  "day-4":{ w:"Gleðilegt nýtt ár", say:"GLETH-i-lekt neet owr", m:"Happy New Year", q:"What is one thing we should do together in 2027?" },
+  "day-5":{ w:"Jökull", say:"YUH-kutl", m:"Glacier", q:"If we could live anywhere for one year, where would it be?" },
+  "day-6":{ w:"Foss", say:"foss", m:"Waterfall, as in Gullfoss", q:"Which moment from this trip will we still be talking about in ten years?" },
+  "day-7":{ w:"Bless bless", say:"bless bless", m:"Bye-bye", q:"Where are we going next?" }
+};
+const AURORA_DAYS = ["day-2","day-3","day-4","day-5","day-6"];
+const BINGO = ["Northern lights","Icelandic horse","A geyser erupting","Hot dog stand","Lopapeysa sweater","Frozen waterfall","New Year's bonfire","Bright blue ice","Someone eating skyr","A cat in a shop","Steam from the ground","A church","A raven","Viking anything","Puffin souvenir","Sunset before 4 PM","A sign we can't pronounce","Silica mud on your face","Fireworks","Christmas lights","Yule Lad","Swimsuits in the snow","Ate a mystery bite","A kiss outdoors","Snowy mountain"];
+const AWARDS = ["Best meal","Best view","Funniest moment","Coldest moment","Biggest surprise","Best photo","I'd do it again tomorrow"];
+
 /* ---------------- currency ----------------
    Saved rate is used until the phone gets online and loads a newer one. */
 const FX_SAVED = { rate:126.93, when:"2026-12-26" };
@@ -581,7 +629,7 @@ const JETLAG = [
    ["10am – 7pm","cafno"],
    ["~12pm","flight","First flight departs","AA2710 is scheduled 11:44 AM"],
    ["12pm – 1pm","nap","Nap"],["1pm – 3pm","some"],
-   ["~3pm","flight","First flight lands","Scheduled 2:09 PM at ORD"],
+   ["~3pm","flight","First flight lands","Scheduled 2:12 PM at ORD"],
    ["~7pm","flight","Flight to Iceland departs","FI852 is scheduled 6:30 PM"],
    ["7pm – 12am","sleep","Sleep on the plane"] ]},
  { key:"dec30", leg:"going", date:"Wed · Dec 30", tz:"Dallas time, then Reykjavik time", rows:[
@@ -670,7 +718,13 @@ function qrBlock(qr){
   return '<div class="qrbox"><a href="'+qr+'" target="_blank" rel="noopener"><img src="'+qr+'" alt="Ticket QR code" width="128" height="128" loading="lazy"></a><div class="qrhint">Tap to enlarge for scanning</div></div>';
 }
 
+let noteList = [];
+function renderNote(s){
+  noteList.push(s);
+  return '<div data-note="'+(noteList.length-1)+'"></div>';
+}
 function renderStop(s){
+  if(s.at) return renderNote(s);
   const hasDetails = !!(s.conf || s.map || s.site || s.qr);
   const k = catOf(s.type), more = hasDetails || (k!=="love" && (s.notes||"").length>80);
   let out = '<details class="stop k-'+k+'"><summary>';
@@ -730,12 +784,18 @@ function renderDay(d){
   let out = '<div class="view" id="view-'+d.id+'">';
   out += '<div class="hero"><span class="eyebrow">'+esc(d.date)+'</span><h2>'+esc(d.theme)+'</h2><div class="sunline"><span>&#127749; '+d.sun.split(" · ").map(esc).join('</span><span>&#127751; ')+'</span></div></div>';
   (JL_BY_DAY[d.id]||[]).forEach(k=>{ const jd=JETLAG.find(j=>j.key===k); if(jd) out += jlCard(jd,false); });
+  const x = DAILY[d.id];
+  out += '<div class="extra"><div class="lab">Icelandic word of the day</div><div class="big">'+esc(x.w)+'</div><div class="sub">'+esc(x.m)+' · say \u201c'+esc(x.say)+'\u201d</div></div>';
   let part = "";
-  d.stops.forEach(s=>{
+  d.stops.forEach((s,i)=>{
     const p = dayPart(s.time);
-    if(p!==part){ out += '<div class="part">'+p+'</div>'; part = p; }
-    out += renderStop(s);
+    if(p!==part){
+      out += '<div class="part">'+p+'</div>'; part = p;
+      if(p==="Evening" && AURORA_DAYS.includes(d.id)) out += '<a class="aurora" href="https://en.vedur.is/weather/forecasts/aurora/" target="_blank" rel="noopener"><span>Can we see the northern lights tonight?<small>Check the forecast: clear sky matters most</small></span>'+linkSvg.replace("<svg","<svg width=18 height=18")+'</a>';
+    }
+    out += '<div id="'+d.id+'-s'+i+'" style="scroll-margin-top:calc(150px + env(safe-area-inset-top,0px))">'+renderStop(s)+'</div>';
   });
+  out += '<div class="extra" style="margin-top:16px"><div class="lab">Tonight\u2019s question</div><div class="big">'+esc(x.q)+'</div></div>';
   out += '</div>';
   return out;
 }
@@ -781,6 +841,15 @@ function renderMoney(){
   '</div>';
 }
 
+function renderFun(){
+  return '<div class="view" id="view-fun"><div class="daytitle"><span class="eyebrow">For the two of you</span><h2>Fun &amp; games</h2></div>'+
+    '<div class="funh" style="margin-top:0">Iceland bingo</div><p class="funp">Tap a square when you spot it. Each phone gets its own card. First to get four in a row picks dessert at the farewell dinner.</p>'+
+    '<div class="bingo" id="bingo"></div><div class="funmsg" id="bingoMsg" role="status"></div><button class="btn" id="bingoNew">New card</button>'+
+    '<div class="funh">Trip awards</div><p class="funp">Fill yours in without peeking at each other\u2019s, then compare on the flight home.</p>'+
+    AWARDS.map((a,i)=>'<div class="award"><label for="aw'+i+'">'+esc(a)+'</label><input id="aw'+i+'" data-aw="'+i+'" type="text" autocomplete="off"></div>').join("")+
+    '<button class="btn" id="awCopy">Copy my picks</button></div>';
+}
+
 /* ---------------- build ---------------- */
 let viewsHtml = "";
 DAYS.forEach(d=> viewsHtml += renderDay(d));
@@ -794,8 +863,9 @@ viewsHtml += renderFiltered("flights", "In the air", "Flights",
 viewsHtml += renderFiltered("lodgings", "Where you're staying", "Lodgings",
   b=>b.cat==="Lodging", "No lodging logged yet.");
 viewsHtml += renderMoney();
+viewsHtml += renderFun();
 viewsHtml += renderJetlag();
-document.getElementById("views").innerHTML = viewsHtml;
+document.getElementById("views").innerHTML = '<button class="now" id="now"></button>'+viewsHtml;
 
 let tabsHtml = "";
 DAYS.forEach(d=>{
@@ -805,12 +875,19 @@ tabsHtml += '<a class="sep" href="#jetlag" data-route="jetlag"><b>Jet lag</b></a
 document.getElementById("tabRail").innerHTML = tabsHtml;
 
 const moneySvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg>';
+/* the day to open on: Dallas day until landing, then changes at 4 AM Iceland time */
+function todayId(){
+  const n = Date.now(), starts = ["2026-12-30T06:00Z","2026-12-31T04:00Z","2027-01-01T04:00Z","2027-01-02T04:00Z","2027-01-03T04:00Z","2027-01-04T04:00Z"];
+  return DAYS[starts.filter(s=>n>=Date.parse(s)).length].id;
+}
+const funSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/></svg>';
 const BOTTOM_NAV = [
-  { group:"agenda",   route: DAYS[0].id, label:"Agenda",   icon: calendarSvg },
+  { group:"agenda",   route: todayId(), label:"Agenda",   icon: calendarSvg },
   { group:"flights",  route:"flights",   label:"Flights",  icon: planeSvg },
   { group:"lodgings", route:"lodgings",  label:"Lodgings", icon: bedSvg },
   { group:"bookings", route:"bookings",  label:"Bookings", icon: lockSvg },
-  { group:"money",    route:"money",     label:"Currency", icon: moneySvg }
+  { group:"money",    route:"money",     label:"Currency", icon: moneySvg },
+  { group:"fun",      route:"fun",       label:"Fun",      icon: funSvg }
 ];
 document.getElementById("bottomNav").innerHTML =
   '<div class="inner">' +
@@ -826,17 +903,18 @@ document.getElementById("statRow").innerHTML =
   '<a class="stat" href="#todo" data-route="todo">To book <b>'+todoCount+'</b></a>';
 
 /* ---------------- routing ---------------- */
-const validRoutes = DAYS.map(d=>d.id).concat(["bookings","money","todo","confirmed","flights","lodgings","jetlag"]);
+const validRoutes = DAYS.map(d=>d.id).concat(["bookings","money","fun","todo","confirmed","flights","lodgings","jetlag"]);
 function routeGroup(route){
   if(DAYS.some(d=>d.id===route) || route==="jetlag") return "agenda";
   if(route==="bookings"||route==="todo"||route==="confirmed") return "bookings";
   if(route==="flights") return "flights";
   if(route==="lodgings") return "lodgings";
   if(route==="money") return "money";
+  if(route==="fun") return "fun";
   return "agenda";
 }
 function go(route){
-  if(!validRoutes.includes(route)) route = DAYS[0].id;
+  if(!validRoutes.includes(route)) route = todayId();
   document.querySelectorAll(".view").forEach(v=> v.classList.remove("active"));
   const el = document.getElementById("view-"+route);
   if(el) el.classList.add("active");
@@ -847,6 +925,7 @@ function go(route){
     a.classList.toggle("active", a.getAttribute("data-route")===route);
   });
   const group = routeGroup(route);
+  document.getElementById("now").classList.toggle("on", group==="agenda");
   document.querySelectorAll("nav.bottomnav a").forEach(a=>{
     a.classList.toggle("active", a.getAttribute("data-group")===group);
   });
@@ -855,7 +934,7 @@ function go(route){
   window.scrollTo({top:0});
 }
 window.addEventListener("hashchange", ()=> go(location.hash.slice(1)));
-go(location.hash ? location.hash.slice(1) : DAYS[0].id);
+go(location.hash ? location.hash.slice(1) : todayId());
 
 /* ---------------- copy confirmations ---------------- */
 document.addEventListener("click", function(e){
@@ -874,6 +953,128 @@ document.addEventListener("click", function(e){
     const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
   }
 });
+
+/* ---------------- fun: storage, countdown, notes, bingo, awards ---------------- */
+(function(){
+  const store = {
+    get(k,d){ try{ const v=JSON.parse(localStorage.getItem("iceland-"+k)); return v==null?d:v; }catch(e){ return d; } },
+    set(k,v){ try{ localStorage.setItem("iceland-"+k, JSON.stringify(v)); }catch(e){} }
+  };
+  const pl = (n,w)=> n+" "+w+(n===1?"":"s");
+  function dur(ms){
+    const m = Math.max(1, Math.ceil(ms/60000)), d = Math.floor(m/1440), h = Math.floor(m%1440/60), n = m%60;
+    if(d) return pl(d,"day")+(h?", "+pl(h,"hour"):"");
+    if(h) return pl(h,"hour")+(n?", "+n+" min":"");
+    return n+" min";
+  }
+  function confetti(){
+    const c = ["#c02f6d","#3ddcae","#f2b03d","#6ea2ff","#b48cff"];
+    for(let i=0;i<60;i++){
+      const s = document.createElement("i"); s.className = "confetti";
+      s.style.cssText = "left:"+Math.random()*100+"vw;background:"+c[i%5]+";animation-duration:"+(1.8+Math.random()*1.8)+"s;animation-delay:"+Math.random()*.5+"s";
+      document.body.appendChild(s); setTimeout(()=>s.remove(),4500);
+    }
+  }
+
+  /* real moment for each timed stop: Dallas/Chicago time on Dec 29 and after landing on Jan 4, Iceland time otherwise */
+  const timeline = [];
+  DAYS.forEach((d,di)=> d.stops.forEach((s,i)=>{
+    const m = /^(\d+):(\d+) (AM|PM)$/.exec(s.time);
+    if(!m || s.at) return;
+    let h = +m[1]%12 + (m[3]==="PM"?12:0);
+    if(di>0 && m[3]==="AM" && +m[1]===12) h = 24;
+    const off = (di===0 || /^ORD/.test(s.title)) ? 6 : 0;
+    timeline.push({ t:Date.UTC(2026,11,29+di,h+off,+m[2]), s, day:d.id, el:d.id+"-s"+i });
+  }));
+  timeline.sort((a,b)=>a.t-b.t);
+  const nowBtn = document.getElementById("now"), HOME = Date.parse("2027-01-05T03:50:00Z");
+  let next = null;
+  function tick(){
+    const n = Date.now(); next = timeline.find(x=>x.t>n) || null;
+    if(n < timeline[0].t) nowBtn.innerHTML = "<b>"+dur(timeline[0].t-n)+" to takeoff</b><span>First up: "+esc(next.s.title)+", "+esc(next.s.time)+"</span>";
+    else if(next) nowBtn.innerHTML = "<b>Next up in "+dur(next.t-n)+"</b><span>"+esc(next.s.time)+" · "+esc(next.s.title)+"</span>";
+    else nowBtn.innerHTML = n<HOME ? "<b>"+dur(HOME-n)+" until you're home</b><span>Time to compare trip awards</span>" : "<b>Welcome home!</b><span>What a trip. Where to next?</span>";
+    paintNotes();
+  }
+  nowBtn.addEventListener("click", ()=>{
+    if(!next){ location.hash = "fun"; return; }
+    const target = next;
+    const show = ()=>{ const e = document.getElementById(target.el); if(e) e.scrollIntoView({block:"start"}); };
+    if(location.hash.slice(1)===target.day) show(); else { location.hash = target.day; setTimeout(show,80); }
+  });
+
+  /* sealed notes */
+  const heart = CATS.love.icon, state = [];
+  function paintNotes(){
+    noteList.forEach((s,i)=>{
+      const open = store.get("notes",{})[s.at], ready = Date.now()>=Date.parse(s.at), k = open?"open":ready?"ready":"sealed";
+      if(state[i]===k) return;
+      const box = document.querySelector('[data-note="'+i+'"]');
+      const seen = state[i]!==undefined; state[i] = k;
+      if(open){
+        box.innerHTML = '<div class="stop k-love note'+(seen?' reveal':'')+'"><div class="kicon">'+heart+'</div><div class="body"><div class="meta1"><span class="kname">Just because</span></div><div class="title"></div><div class="notes"></div></div></div>';
+        box.querySelector(".title").textContent = s.title; box.querySelector(".notes").textContent = s.notes;
+      }else{
+        box.innerHTML = '<button class="stop k-love note '+(ready?'ready':'')+'"><span class="kicon">'+heart+'</span><span class="body"><span class="title" style="display:block;margin:0">'+(ready?'A note for Camille is ready':'A sealed note for Camille')+'</span><span class="sub" style="display:block">'+(ready?'Tap to open it':esc(s.opens))+'</span></span></button>';
+        box.firstChild.addEventListener("click", ()=>{
+          const left = Date.parse(s.at)-Date.now();
+          if(left<=0){ const o = store.get("notes",{}); o[s.at] = 1; store.set("notes",o); opened[s.at] = 1; paintNotes(); confetti(); return; }
+          const b = box.firstChild; b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+          b.querySelector(".sub").textContent = "No peeking! Opens in "+dur(left)+".";
+        });
+      }
+    });
+  }
+  const opened = {};
+  const rawGet = store.get; store.get = (k,d)=> k==="notes" ? Object.assign({}, rawGet(k,d), opened) : rawGet(k,d); /* still opens if storage is blocked */
+
+  /* bingo */
+  const grid = document.getElementById("bingo"), msg = document.getElementById("bingoMsg"), newBtn = document.getElementById("bingoNew");
+  const LINES = [0,1,2,3].flatMap(i=>[[0,1,2,3].map(j=>i*4+j),[0,1,2,3].map(j=>j*4+i)]).concat([[0,5,10,15],[3,6,9,12]]);
+  function deal(){
+    const a = BINGO.map((_,i)=>i);
+    for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; }
+    return { c:a.slice(0,16), on:[] };
+  }
+  let card = store.get("bingo",null);
+  if(!card || !Array.isArray(card.c) || card.c.length!==16) card = deal();
+  store.set("bingo",card);
+  function paintBingo(){
+    const won = LINES.filter(l=>l.every(i=>card.on.includes(i))), hot = new Set(won.flat());
+    grid.innerHTML = card.c.map((b,i)=>'<button data-b="'+i+'" aria-pressed="'+card.on.includes(i)+'"'+(hot.has(i)?' class="win"':'')+'>'+esc(BINGO[b])+'</button>').join("");
+    msg.textContent = won.length ? "Bingo! You pick dessert." : pl(card.on.length,"square")+" found";
+    return won.length;
+  }
+  let wins = paintBingo();
+  grid.addEventListener("click", e=>{
+    const b = e.target.closest("button"); if(!b) return;
+    const i = +b.dataset.b, at = card.on.indexOf(i);
+    if(at<0) card.on.push(i); else card.on.splice(at,1);
+    store.set("bingo",card);
+    const w = paintBingo(); if(w>wins) confetti(); wins = w;
+    grid.children[i].focus({preventScroll:true});
+  });
+  let arm = 0;
+  newBtn.addEventListener("click", ()=>{
+    if(card.on.length && !arm){ newBtn.textContent = "Tap again to erase this card"; arm = setTimeout(()=>{ arm = 0; newBtn.textContent = "New card"; },3000); return; }
+    clearTimeout(arm); arm = 0; newBtn.textContent = "New card"; card = deal(); store.set("bingo",card); wins = paintBingo();
+  });
+
+  /* awards */
+  const picks = store.get("awards",{});
+  document.querySelectorAll("[data-aw]").forEach(el=>{
+    el.value = picks[el.dataset.aw]||"";
+    el.addEventListener("input", ()=>{ picks[el.dataset.aw] = el.value; store.set("awards",picks); });
+  });
+  document.getElementById("awCopy").addEventListener("click", function(){
+    const txt = "My Iceland awards\n"+AWARDS.map((a,i)=>a+": "+(picks[i]||"(blank)")).join("\n"), b = this;
+    const done = m=>{ b.textContent = m; setTimeout(()=>b.textContent="Copy my picks",1800); };
+    try{ navigator.clipboard.writeText(txt).then(()=>done("Copied"),()=>done("Couldn't copy here")); }catch(e){ done("Couldn't copy here"); }
+  });
+
+  tick(); setInterval(tick,15000);
+  document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) tick(); });
+})();
 
 /* ---------------- currency converter ---------------- */
 (function(){
