@@ -106,6 +106,7 @@
 }
 *{box-sizing:border-box}
 html,body{ margin:0; }
+html{ padding-top:env(safe-area-inset-top,0px); } /* keeps the sticky header from covering the page under the iPhone status bar */
 body{
   background:var(--bg);
   color:var(--fg);
@@ -369,12 +370,12 @@ const QR_GLACIER = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAALkCAIAAA
 
 const DAYS = [
  { id:"day-1", date:"Tue · Dec 29", sun:"Sunrise 7:30 AM (DFW) · Sunset 4:28 PM (Chicago)", theme:"Depart Dallas/Fort Worth", stops:[
-   { time:"11:41 AM", title:"DFW → ORD — AA2710", type:"Flight", status:"booked",
-     notes:"Nonstop, 2h 28m. Seats 11A/11B.",
+   { time:"11:44 AM", title:"DFW → ORD — AA2710", type:"Flight", status:"booked",
+     notes:"Departs 11:44am, arrives 2:12pm. Nonstop, 2h 28m. Seats: Anthony 3D, Camille 3F.",
      conf:"WAALKC", site:{label:"aa.com", url:"https://www.aa.com"},
      map:"Dallas Fort Worth International Airport" },
    { time:"6:30 PM", title:"ORD → KEF — Icelandair FI852", type:"Flight", status:"booked",
-     notes:"Departs 6:30pm (Terminal 5), arrives 6:45am Dec 30. Saga Premium, meal included. Seats: Anthony 4C, Camille 4A. 2×32kg checked bags included per passenger.",
+     notes:"Departs 6:30pm (Terminal 5), arrives 6:45am Dec 30. Saga Premium, meal included. Seats: Anthony 3C, Camille 3A. 2×32kg checked bags included per passenger.",
      conf:"FCSETK (AA) · B6QHN8 (Icelandair) · Tickets 108-2419084275 / 108-2419084276", site:{label:"icelandair.com", url:"https://www.icelandair.com"},
      map:"Chicago O'Hare International Airport" },
    { time:"9:45 PM", title:"Somewhere over the North Atlantic", type:"Just because",
@@ -537,7 +538,7 @@ const DAYS = [
      conf:"FCSETK (AA) · B6QHN8 (Icelandair) · Tickets 108-2419084275 / 108-2419084276", site:{label:"icelandair.com", url:"https://www.icelandair.com"},
      map:"Keflavik International Airport" },
    { time:"7:01 PM", title:"ORD → DFW — AA3327", type:"Flight", status:"booked",
-     notes:"Departs 7:01pm, arrives 9:50pm. Nonstop, 2h 49m, seats 17E/17F. ~1h 40m connection at ORD.",
+     notes:"Departs 7:01pm, arrives 9:50pm. Nonstop, 2h 49m, seats: Anthony 3E, Camille 3F. ~1h 40m connection at ORD.",
      conf:"NGJUDC", site:{label:"aa.com", url:"https://www.aa.com"},
      map:"Chicago O'Hare International Airport" },
    { time:"Landing", title:"Flying home with the best souvenir", type:"Just because",
@@ -546,10 +547,10 @@ const DAYS = [
 ];
 
 const BOOKINGS = [
- { cat:"Flights", name:"DFW → ORD — AA2710 (2 travelers)", dates:"Dec 29", status:"booked", conf:"WAALKC", note:"Economy · seats 11A/11B · aa.com" },
- { cat:"Flights", name:"ORD → KEF — Icelandair FI852 (2 travelers)", dates:"Dec 29", status:"booked", conf:"FCSETK / B6QHN8", note:"Saga Premium, meal incl. · Terminal 5 (ORD) · 2×32kg bags incl. · Seats: Anthony 4C (108-2419084275), Camille 4A (108-2419084276) · icelandair.com" },
+ { cat:"Flights", name:"DFW → ORD — AA2710 (2 travelers)", dates:"Dec 29", status:"booked", conf:"WAALKC", note:"11:44 AM – 2:12 PM · Seats: Anthony 3D, Camille 3F · aa.com" },
+ { cat:"Flights", name:"ORD → KEF — Icelandair FI852 (2 travelers)", dates:"Dec 29", status:"booked", conf:"FCSETK / B6QHN8", note:"Saga Premium, meal incl. · Terminal 5 (ORD) · 2×32kg bags incl. · Seats: Anthony 3C (108-2419084275), Camille 3A (108-2419084276) · icelandair.com" },
  { cat:"Flights", name:"KEF → ORD — Icelandair FI853 (2 travelers)", dates:"Jan 4", status:"booked", conf:"FCSETK / B6QHN8", note:"Saga Premium, meal incl. · Terminal 5 (ORD) · 2×32kg bags incl. · Seats: Anthony 4C (108-2419084275), Camille 4A (108-2419084276) · icelandair.com" },
- { cat:"Flights", name:"ORD → DFW — AA3327 (2 travelers)", dates:"Jan 4", status:"booked", conf:"NGJUDC", note:"Seats 17E/17F · aa.com" },
+ { cat:"Flights", name:"ORD → DFW — AA3327 (2 travelers)", dates:"Jan 4", status:"booked", conf:"NGJUDC", note:"7:01 PM – 9:50 PM · Seats: Anthony 3E, Camille 3F · aa.com" },
  { cat:"Transport", name:"Ford Kuga AWD — Saga Car Rental", dates:"Dec 30 – Jan 4", status:"booked", conf:"26-KEF-2109", note:"5 days · AWD · Premium Protection · paid in full · sagacarrental.is" },
  { cat:"Lodging", name:"Alda Hotel — King Deluxe w/ Balcony", dates:"Dec 30", status:"booked", conf:"30718SG104695", note:"Refundable daily rate · pay on arrival · Parking: Stjörnuport garage, Laugavegur 94 (200 m east) · open 7 AM–12 AM · 190 ISK first hour, 130 ISK/hr after, incl. overnight" },
  { cat:"Lodging", name:"Panorama Glass Lodge — Heimdall Cabin", dates:"Dec 31 – Jan 3", status:"paid", conf:"Booking #63919", note:"3 nights · 2 adults · paid in full" },
@@ -578,7 +579,7 @@ const JETLAG = [
  { key:"dec29", leg:"going", date:"Tue · Dec 29", tz:"Dallas time", tag:"Travel day", rows:[
    ["Until 5am","sleep","Sleep (since 8pm Monday)"],["5am – 8am","bright"],["5am – 10am","cafok"],["8am – 12pm","some"],
    ["10am – 7pm","cafno"],
-   ["~12pm","flight","First flight departs","AA2710 is scheduled 11:41 AM"],
+   ["~12pm","flight","First flight departs","AA2710 is scheduled 11:44 AM"],
    ["12pm – 1pm","nap","Nap"],["1pm – 3pm","some"],
    ["~3pm","flight","First flight lands","Scheduled 2:09 PM at ORD"],
    ["~7pm","flight","Flight to Iceland departs","FI852 is scheduled 6:30 PM"],
