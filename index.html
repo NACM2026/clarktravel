@@ -262,14 +262,20 @@ main{ padding:18px 0 calc(82px + env(safe-area-inset-bottom,0px)); }
 .totals .label{ font-size:.85rem; color:var(--muted); }
 .totals .amt{ font-family:'JetBrains Mono',monospace; font-size:1.3rem; font-weight:700; }
 
-.pgroup{ margin-bottom:20px; }
-.pgroup h3{ font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; color:var(--accent2); margin:0 0 8px; font-family:'Inter'; font-weight:700; }
-.pitem{ display:flex; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); align-items:flex-start; }
-.pitem:last-child{ border-bottom:none; }
-.pitem input[type=checkbox]{ margin-top:3px; width:16px; height:16px; accent-color:var(--accent); flex:none; }
-.pitem label{ font-size:.88rem; font-weight:500; display:block; }
-.pitem .sub{ color:var(--muted); font-size:.8rem; margin-top:1px; }
-.pitem.checked label, .pitem.checked .sub{ text-decoration:line-through; opacity:.5; }
+.fx{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; }
+.fx label{ display:block; font-size:.8rem; font-weight:600; color:var(--muted); margin-bottom:6px; }
+.fxrow{ display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:10px; padding:0 14px; background:var(--bg); }
+.fxrow:focus-within{ border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+.fxrow span{ font-weight:600; color:var(--muted); }
+.fxrow input{ flex:1; min-width:0; border:0; outline:0; background:transparent; color:var(--fg); font:600 1.6rem 'Inter',system-ui,sans-serif; font-variant-numeric:tabular-nums; padding:12px 0; }
+.fxeq{ text-align:center; color:var(--muted); font-size:1.2rem; padding:8px 0; }
+.fxrate{ margin-top:14px; font-size:.88rem; font-weight:600; }
+.fxsub{ color:var(--muted); font-size:.8rem; line-height:1.5; margin-top:3px; }
+.fxsub a{ color:var(--accent); }
+.fxh{ font-size:.95rem; font-weight:600; margin:22px 0 6px; }
+.fxtable{ width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+.fxtable td{ padding:10px 2px; border-bottom:1px solid var(--line); font-size:.95rem; }
+.fxtable td:last-child{ text-align:right; font-weight:600; }
 
 /* jet lag */
 .jl{ border:1px solid var(--line); background:var(--surface); border-radius:12px; box-shadow:var(--shadow); margin:0 0 14px; overflow:hidden; }
@@ -538,49 +544,10 @@ const BOOKINGS = [
  { cat:"Dining", name:"Matarkjallarinn (Food Cellar) — Farewell Dinner (2)", dates:"Jan 3, 7:30 PM", status:"booked", conf:"#9800030", note:"Aðalstræti 2 · 7:30–9:30 PM · under Camille · show email at reception · cancel via Dineout link" },
 ];
 
-const PACKING = [
- { group:"Clothing", items:[
-   ["Thermal base layers (2–3 sets)","Merino wool preferred — dries fast, stays warm"],
-   ["Waterproof shell jacket","Windproof is essential, especially Snæfellsnes"],
-   ["Waterproof trousers","For outdoor stops, waterfalls, lava fields"],
-   ["Fleece or down mid-layer","Layering is key in variable Iceland weather"],
-   ["Warm hat + gloves","Wool or fleece — bring an extra pair"],
-   ["Neck gaiter or balaclava","Wind chill is brutal in January"],
-   ["Wool socks (4 pairs)","Change frequently — keep feet dry"],
-   ["Waterproof hiking boots","Ankle support, rated to -10°C minimum"],
-   ["Microspike crampons (clip-on)","Essential for icy paths — buy before you go"],
-   ["Sleeping mask","Glass lodge ceiling — moon can be very bright"],
-   ["Smart casual outfit for ÓX dinner","ÓX is relaxed but it is a Michelin restaurant"],
-   ["Sunglasses (both of you)","For the 'avoid light' windows in the jet lag plan"],
- ]},
- { group:"Tech & Apps", items:[
-   ["Vedur app — Icelandic Met Office","Aurora forecast + weather — check nightly"],
-   ["Road.is app","Real-time road conditions — check every morning"],
-   ["Maps.me or offline Google Maps","Download Iceland offline maps before you go"],
-   ["Power bank (large capacity)","Cold weather drains batteries very fast"],
-   ["EU Type F power adapter","Iceland uses European plugs"],
-   ["Camera + extra batteries","Keep spare battery warm in inner pocket"],
-   ["Headlamp or flashlight","Useful at the lodge for night aurora walks"],
-   ["Timeshifter app","Jet lag plan starts Sun, Dec 27 at 7am — exact times live here"],
- ]},
- { group:"Health & Docs", items:[
-   ["Travel insurance documents","Essential — covers volcanic disruption & medical"],
-   ["Passports (valid 6+ months)","Check expiry before you travel"],
-   ["Prescription medications","Pharmacies limited outside Reykjavik"],
-   ["Hand warmers (disposable, 10+ pairs)","Cold at waterfalls and outdoor stops"],
-   ["Sunscreen + SPF lip balm","Snow reflection is intense even in winter"],
-   ["Motion sickness tablets","Mountain roads can be winding"],
- ]},
- { group:"Key reminders", items:[
-   ["Ask the bookstore about Jan 3 music","Message Hús Máls og Menningar — no show listed for Jan 3 yet"],
-   ["Check road.is every morning","Road closures can happen overnight in winter"],
-   ["Fuel up whenever you can","Gas stations sparse outside Reykjavik"],
-   ["Buy champagne before leaving Reykjavik","Vínbúðin (state liquor store), Dec 31 morning"],
-   ["Only 4–5 hrs daylight in late December","Start all drives by 9am to maximize light"],
-   ["Aurora best 10pm–2am","Check KP index AND cloud cover together"],
-   ["Car drop-off Jan 4 — allow 30 min","Blue Car shuttle from lot to KEF terminal"],
- ]},
-];
+/* ---------------- currency ----------------
+   Saved rate is used until the phone gets online and loads a newer one. */
+const FX_SAVED = { rate:126.93, when:"2026-12-26" };
+const FX_QUICK = [500,1000,2500,5000,10000,25000,50000];
 
 /* ---------------- jet lag plan (Timeshifter) ----------------
    Row: [time, kind, text, subtext]. kinds: bright, some, avoid, cafok, cafno, sleep, nap, flight, info */
@@ -791,22 +758,18 @@ function renderFiltered(routeId, eyebrow, title, matchFn, emptyMsg){
   return out;
 }
 
-function renderPacking(){
-  let out = '<div class="view" id="view-packing">';
-  out += '<div class="daytitle"><span class="eyebrow">Before you fly</span><h2>Packing &amp; reminders</h2></div>';
-  PACKING.forEach((g,gi)=>{
-    out += '<div class="pgroup"><h3>'+esc(g.group)+'</h3>';
-    g.items.forEach((it,ii)=>{
-      const id = "pk-"+gi+"-"+ii;
-      out += '<div class="pitem" data-id="'+id+'">';
-      out += '<input type="checkbox" id="'+id+'">';
-      out += '<div><label for="'+id+'">'+esc(it[0])+'</label><div class="sub">'+esc(it[1])+'</div></div>';
-      out += '</div>';
-    });
-    out += '</div>';
-  });
-  out += '</div>';
-  return out;
+function renderMoney(){
+  return '<div class="view" id="view-money">'+
+    '<div class="daytitle"><span class="eyebrow">Currency</span><h2>Dollars &amp; krónur</h2></div>'+
+    '<div class="fx">'+
+      '<label for="fxUsd">US dollars</label><div class="fxrow"><span>$</span><input id="fxUsd" type="text" inputmode="decimal" autocomplete="off"></div>'+
+      '<div class="fxeq" aria-hidden="true">&#8645;</div>'+
+      '<label for="fxIsk">Icelandic krónur</label><div class="fxrow"><span>kr</span><input id="fxIsk" type="text" inputmode="numeric" autocomplete="off"></div>'+
+      '<div class="fxrate" id="fxRate"></div><div class="fxsub" id="fxWhen"></div>'+
+    '</div>'+
+    '<div class="fxh">Quick look</div><table class="fxtable"><tbody id="fxTable"></tbody></table>'+
+    '<div class="fxsub" style="margin-top:14px">Iceland writes 4,990 kr as 4.990 kr. If a card reader offers to charge you in dollars, choose krónur (ISK).<br>Your card may use a slightly different rate or add a fee. <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></div>'+
+  '</div>';
 }
 
 /* ---------------- build ---------------- */
@@ -821,7 +784,7 @@ viewsHtml += renderFiltered("flights", "In the air", "Flights",
   b=>b.cat==="Flights", "No flights logged yet.");
 viewsHtml += renderFiltered("lodgings", "Where you're staying", "Lodgings",
   b=>b.cat==="Lodging", "No lodging logged yet.");
-viewsHtml += renderPacking();
+viewsHtml += renderMoney();
 viewsHtml += renderJetlag();
 document.getElementById("views").innerHTML = viewsHtml;
 
@@ -832,12 +795,13 @@ DAYS.forEach(d=>{
 tabsHtml += '<a class="sep" href="#jetlag" data-route="jetlag"><b>Jet lag</b></a>';
 document.getElementById("tabRail").innerHTML = tabsHtml;
 
+const moneySvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg>';
 const BOTTOM_NAV = [
   { group:"agenda",   route: DAYS[0].id, label:"Agenda",   icon: calendarSvg },
   { group:"flights",  route:"flights",   label:"Flights",  icon: planeSvg },
   { group:"lodgings", route:"lodgings",  label:"Lodgings", icon: bedSvg },
   { group:"bookings", route:"bookings",  label:"Bookings", icon: lockSvg },
-  { group:"packing",  route:"packing",   label:"Packing",  icon: suitcaseSvg }
+  { group:"money",    route:"money",     label:"Currency", icon: moneySvg }
 ];
 document.getElementById("bottomNav").innerHTML =
   '<div class="inner">' +
@@ -853,13 +817,13 @@ document.getElementById("statRow").innerHTML =
   '<a class="stat" href="#todo" data-route="todo">To book <b>'+todoCount+'</b></a>';
 
 /* ---------------- routing ---------------- */
-const validRoutes = DAYS.map(d=>d.id).concat(["bookings","packing","todo","confirmed","flights","lodgings","jetlag"]);
+const validRoutes = DAYS.map(d=>d.id).concat(["bookings","money","todo","confirmed","flights","lodgings","jetlag"]);
 function routeGroup(route){
   if(DAYS.some(d=>d.id===route) || route==="jetlag") return "agenda";
   if(route==="bookings"||route==="todo"||route==="confirmed") return "bookings";
   if(route==="flights") return "flights";
   if(route==="lodgings") return "lodgings";
-  if(route==="packing") return "packing";
+  if(route==="money") return "money";
   return "agenda";
 }
 function go(route){
@@ -902,25 +866,47 @@ document.addEventListener("click", function(e){
   }
 });
 
-/* ---------------- packing persistence (per-viewer only) ---------------- */
-try{
-  const saved = JSON.parse(localStorage.getItem("iceland-packing")||"{}");
-  document.querySelectorAll('.pitem input[type=checkbox]').forEach(cb=>{
-    const id = cb.closest(".pitem").getAttribute("data-id");
-    if(saved[id]){ cb.checked = true; cb.closest(".pitem").classList.add("checked"); }
-  });
-}catch(e){}
-document.addEventListener("change", function(e){
-  if(e.target.matches('.pitem input[type=checkbox]')){
-    const item = e.target.closest(".pitem");
-    item.classList.toggle("checked", e.target.checked);
-    try{
-      const saved = JSON.parse(localStorage.getItem("iceland-packing")||"{}");
-      saved[item.getAttribute("data-id")] = e.target.checked;
-      localStorage.setItem("iceland-packing", JSON.stringify(saved));
-    }catch(err){}
+/* ---------------- currency converter ---------------- */
+(function(){
+  const usd = document.getElementById("fxUsd"), isk = document.getElementById("fxIsk");
+  let fx = FX_SAVED, last = "usd";
+  try{
+    const c = JSON.parse(localStorage.getItem("iceland-fx")||"null");
+    if(c && c.rate>0 && c.when>=FX_SAVED.when) fx = c;
+  }catch(e){}
+  const money = n=> n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const whole = n=> Math.round(n).toLocaleString("en-US");
+  function convert(){
+    if(last==="usd"){
+      const n = parseFloat(usd.value.replace(/[^0-9.]/g,""));
+      isk.value = isNaN(n) ? "" : whole(n*fx.rate);
+    }else{
+      const n = parseInt(isk.value.replace(/[^0-9]/g,""),10); /* krónur have no cents, so . and , are both separators */
+      usd.value = isNaN(n) ? "" : money(n/fx.rate);
+    }
   }
-});
+  function paint(){
+    document.getElementById("fxRate").textContent = "$1 = "+fx.rate.toFixed(2)+" kr";
+    const d = new Date(fx.when+"T12:00:00");
+    document.getElementById("fxWhen").textContent = "Rate from "+d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})+". Updates by itself when you're online. Without signal, it uses the last saved rate.";
+    document.getElementById("fxTable").innerHTML = FX_QUICK.map(k=>"<tr><td>"+whole(k)+" kr</td><td>$"+money(k/fx.rate)+"</td></tr>").join("");
+    convert();
+  }
+  function refresh(){
+    fetch("https://open.er-api.com/v6/latest/USD").then(r=>r.json()).then(j=>{
+      const v = j && j.rates && j.rates.ISK;
+      if(!(v>0)) return;
+      fx = { rate:v, when:new Date(j.time_last_update_unix*1000).toISOString().slice(0,10) };
+      try{ localStorage.setItem("iceland-fx", JSON.stringify(fx)); }catch(e){}
+      paint();
+    }).catch(()=>{});
+  }
+  usd.addEventListener("input", ()=>{ last="usd"; convert(); });
+  isk.addEventListener("input", ()=>{ last="isk"; convert(); });
+  [usd,isk].forEach(el=> el.addEventListener("focus", ()=> el.select()));
+  window.addEventListener("online", refresh);
+  usd.value = "100"; paint(); refresh();
+})();
 
 })();
 </script>
